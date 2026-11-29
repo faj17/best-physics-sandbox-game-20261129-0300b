@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TUMBLEFORGE — Physics Sandbox</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header id="toolbar">
+  <div class="brand">TUMBLE<span>FORGE</span></div>
+  <nav id="tools" aria-label="Build tools">
+    <button data-tool="grab" class="active" title="Grab (1)">✋ Grab</button>
+    <button data-tool="ball" title="Ball (2)">● Ball</button>
+    <button data-tool="crate" title="Crate (3)">▣ Crate</button>
+    <button data-tool="plank" title="Plank (4)">▬ Plank</button>
+    <button data-tool="wheel" title="Wheel (5)">◉ Wheel</button>
+    <button data-tool="spring" title="Spring (6)">〰 Spring</button>
+    <button data-tool="bomb" title="Bomb (7)">💣 Bomb</button>
+    <button data-tool="pin" title="Pin (8)">📌 Pin</button>
+    <button data-tool="erase" title="Erase (9)">⌫ Erase</button>
+    <button data-tool="launch" title="Launch (0)">🚀 Launch</button>
+  </nav>
+  <div class="controls">
+    <label>Challenge
+      <select id="challenge-select">
+        <option value="tower">Topple the Tower</option>
+        <option value="bridge">Bridge the Gap</option>
+        <option value="bullseye">Bullseye</option>
+        <option value="freeplay">Free Play</option>
+      </select>
+    </label>
+    <button id="roll-btn" title="Roll a steel ball (Bridge challenge)">🎱 Roll Ball</button>
+    <button id="pause-btn" title="Pause (Space)">⏸ Pause</button>
+    <button id="slowmo-btn" title="Slow motion (S)">🐢 Slow-mo</button>
+    <label class="gravity">Gravity
+      <input id="gravity" type="range" min="0.3" max="1.6" step="0.1" value="1">
+      <span id="gravity-val">1.0×</span>
+    </label>
+    <button id="clear-btn" title="Clear loose bodies (C)">🧹 Clear</button>
+    <button id="reset-btn" title="Rebuild the challenge (R)">↺ Reset</button>
+    <button id="mute-btn" title="Mute (M)">🔊 Sound</button>
+  </div>
+</header>
+
+<main id="stage">
+  <canvas id="game" aria-label="TUMBLEFORGE physics sandbox: build structures from crates, planks and balls, then knock them down"></canvas>
+  <aside id="panel">
+    <h2 id="challenge-name">Topple the Tower</h2>
+    <p id="challenge-goal">Knock the golden crown block to the ground.</p>
+    <div class="stats">
+      <div><span class="label">SCORE</span><span id="score">0</span></div>
+      <div><span class="label">BODIES</span><span id="bodies">0</span></div>
+      <div><span class="label">FPS</span><span id="fps">60</span></div>
+    </div>
+    <p class="keys">Keys: 1–0 tools · Space pause · S slow-mo · C clear · R reset · M mute</p>
+  </aside>
+</main>
+
+<footer id="hintbar"><span id="hint">Grab: Drag bodies, fling them</span></footer>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

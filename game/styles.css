@@ -1,0 +1,58 @@
+/* TUMBLEFORGE — page chrome: toolbar, side panel, hint bar. The game itself is canvas. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #101826; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #e8edf3; display: flex; flex-direction: column;
+}
+
+#toolbar {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 8px 14px; background: #16213a; border-bottom: 2px solid #2b3d5f;
+}
+.brand { font-weight: 900; font-size: 22px; letter-spacing: 1px; color: #ffd97a; white-space: nowrap; }
+.brand span { color: #5dade2; }
+
+#tools { display: flex; gap: 6px; flex-wrap: wrap; }
+#tools button, .controls button {
+  background: #22304d; color: #e8edf3; border: 1px solid #3a4d72;
+  border-radius: 8px; padding: 7px 10px; font-size: 13px; font-weight: 600;
+  cursor: pointer; white-space: nowrap;
+}
+#tools button:hover, .controls button:hover { background: #2e4066; }
+#tools button.active, .controls button.active {
+  background: #f2c14e; color: #1a1a1a; border-color: #f2c14e;
+}
+
+.controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+.controls label { font-size: 12px; color: #aeb9cc; display: flex; align-items: center; gap: 6px; }
+.controls select {
+  background: #22304d; color: #e8edf3; border: 1px solid #3a4d72;
+  border-radius: 6px; padding: 6px; font-size: 13px;
+}
+.controls input[type="range"] { width: 90px; accent-color: #f2c14e; }
+#gravity-val { color: #ffd97a; font-weight: 700; min-width: 34px; }
+
+#stage { flex: 1; display: flex; min-height: 0; position: relative; }
+#game { flex: 1; display: block; min-width: 0; height: 100%; touch-action: none; cursor: crosshair; }
+
+#panel {
+  width: 250px; flex-shrink: 0; background: #16213a; border-left: 2px solid #2b3d5f;
+  padding: 16px 14px; overflow-y: auto;
+}
+#panel h2 { margin: 0 0 6px; font-size: 19px; color: #ffd97a; }
+#panel p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.45; color: #c6d0de; }
+.stats { display: flex; gap: 10px; margin-bottom: 14px; }
+.stats div {
+  flex: 1; background: #101826; border: 1px solid #2b3d5f; border-radius: 8px;
+  padding: 8px 6px; text-align: center;
+}
+.stats .label { display: block; font-size: 10px; letter-spacing: 1px; color: #8fa0b8; }
+.stats span:not(.label) { font-size: 22px; font-weight: 800; color: #fff; }
+.keys { font-size: 12px !important; color: #8fa0b8 !important; }
+
+#hintbar {
+  padding: 7px 16px; background: #0c1220; border-top: 1px solid #2b3d5f;
+  font-size: 13px; color: #aeb9cc;
+}
+#hint { color: #ffd97a; font-weight: 600; }
